@@ -1,110 +1,195 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Company Check-In</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in</title>
+<style>
+  :root {
+    --bg: #eef1f6;
+    --card-bg: #ffffff;
+    --text: #1b1f27;
+    --muted: #5b6372;
+    --border: #d7dbe3;
+    --accent: #2f5fdc;
+    --accent-hover: #2650bd;
+    --focus: #2f5fdc;
+    --radius: 10px;
+  }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background-color: #f0f4f9;
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #11141a;
+      --card-bg: #1a1e26;
+      --text: #eef1f6;
+      --muted: #9aa3b2;
+      --border: #2b303b;
+      --accent: #5c86f2;
+      --accent-hover: #7098f5;
+      --focus: #5c86f2;
     }
+  }
 
-    .login-card {
-      background: #ffffff;
-      width: 100%;
-      max-width: 400px;
-      padding: 36px 32px;
-      border-radius: 12px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-    }
+  * { box-sizing: border-box; }
 
-    .brand {
-      font-size: 20px;
-      font-weight: bold;
-      color: #1a73e8;
-      margin-bottom: 12px;
-    }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 24px;
+  }
 
-    h1 {
-      margin: 0 0 8px;
-      font-size: 24px;
-      font-weight: 500;
-      color: #1f1f1f;
-    }
+  .card {
+    width: 100%;
+    max-width: 380px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px 32px;
+  }
 
-    p.subtitle {
-      margin: 0 0 24px;
-      font-size: 14px;
-      color: #5f6368;
-    }
+  .card h1 {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 6px;
+  }
 
-    .form-group {
-      margin-bottom: 16px;
-    }
+  .card p.sub {
+    margin: 0 0 28px;
+    color: var(--muted);
+    font-size: 14px;
+  }
 
-    label {
-      display: block;
-      font-size: 13px;
-      margin-bottom: 6px;
-      color: #3c4043;
-    }
+  .field {
+    margin-bottom: 18px;
+  }
 
-    input[type="text"] {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #dadce0;
-      border-radius: 6px;
-      font-size: 15px;
-    }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
 
-    input:focus {
-      outline: none;
-      border-color: #1a73e8;
-    }
+  .field input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    font-size: 15px;
+  }
 
-    .btn {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 24px;
-      background-color: #1a73e8;
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 500;
-      cursor: pointer;
-      margin-top: 8px;
-    }
+  .field input:focus {
+    outline: 2px solid var(--focus);
+    outline-offset: 1px;
+    border-color: var(--focus);
+  }
 
-    .btn:hover {
-      background-color: #1557b0;
-    }
-  </style>
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 4px 0 24px;
+    font-size: 13px;
+  }
+
+  .row a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .row a:hover, .row a:focus {
+    text-decoration: underline;
+  }
+
+  .remember {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+  }
+
+  button.submit {
+    width: 100%;
+    padding: 11px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  button.submit:hover { background: var(--accent-hover); }
+
+  button.submit:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .footer {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .footer a:hover, .footer a:focus {
+    text-decoration: underline;
+  }
+</style>
 </head>
 <body>
-  <div class="login-card">
-    <div class="brand">Your Company</div>
-    <h1>Check in</h1>
-    <p class="subtitle">Enter your name or message</p>
 
-    <form action="/submit" method="POST">
-      <div class="form-group">
-        <label for="message">Your message</label>
-        <input type="text" id="message" name="message" placeholder="Type something..." required />
+  <main class="card">
+    <h1>Sign in</h1>
+    <p class="sub">Enter your details to access your account.</p>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="username">Username or email</label>
+        <input type="text" id="username" name="username" autocomplete="username" required>
       </div>
 
-      <button type="submit" class="btn">Next</button>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" required>
+      </div>
+
+      <div class="row">
+        <label class="remember">
+          <input type="checkbox" id="remember" name="remember">
+          Remember me
+        </label>
+        <a href="#">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="submit">Sign in</button>
     </form>
-  </div>
+
+    <p class="footer">Don't have an account? <a href="#">Create one</a></p>
+  </main>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      // This is a front-end-only demo: no data is sent anywhere.
+      alert('This is a demo form — no data is submitted.');
+    });
+  </script>
+
 </body>
 </html>
-
