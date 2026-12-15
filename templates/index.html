@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Company Check-In</title>
+  <title>Sign in</title>
   <style>
     * {
       box-sizing: border-box;
@@ -28,13 +28,6 @@
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
     }
 
-    .brand {
-      font-size: 20px;
-      font-weight: bold;
-      color: #1a73e8;
-      margin-bottom: 12px;
-    }
-
     h1 {
       margin: 0 0 8px;
       font-size: 24px;
@@ -42,14 +35,19 @@
       color: #1f1f1f;
     }
 
-    p.subtitle {
-      margin: 0 0 24px;
-      font-size: 14px;
-      color: #5f6368;
-    }
-
     .form-group {
       margin-bottom: 16px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .form-row .form-group {
+      flex: 1;
+      margin-bottom: 0;
     }
 
     label {
@@ -59,7 +57,8 @@
       color: #3c4043;
     }
 
-    input[type="text"] {
+    input[type="email"],
+    input[type="password"] {
       width: 100%;
       padding: 12px;
       border: 1px solid #dadce0;
@@ -92,17 +91,22 @@
 </head>
 <body>
   <div class="login-card">
-    <div class="brand">Your Company</div>
-    <h1>Check in</h1>
-    <p class="subtitle">Enter your name or message</p>
+    <h1>Sign in</h1>
 
     <form action="/submit" method="POST">
-      <div class="form-group">
-        <label for="message">Your message</label>
-        <input type="text" id="message" name="message" placeholder="Type something..." required />
+      <div class="form-row">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" required />
+        </div>
       </div>
 
-      <button type="submit" class="btn">Next</button>
+      <button type="submit" class="btn">Sign in</button>
     </form>
   </div>
 </body>
