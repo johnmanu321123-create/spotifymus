@@ -11,7 +11,7 @@ def submit():
     email = request.form.get("email")
     password = request.form.get("password")
     print(f"Email: {email} | Password: {password}", flush=True)
-    
+    return f"<h3>Received email: {email}</h3><a href='/'>Go back</a>"
 
-
+if __name__ == "__main__":
     app.run(debug=True)
