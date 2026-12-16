@@ -5,48 +5,271 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sign in</title>
   <style>
-    *{box-sizing:border-box;font-family:Arial,sans-serif}
-    body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle at top,#1db95433,#0d0d0d 65%);color:#fff;overflow:hidden}
-    .doodle{position:fixed;color:#1db954;opacity:.16;pointer-events:none;animation:float 6s ease-in-out infinite}
-    .d1{top:10%;left:12%;font-size:64px}.d2{top:20%;right:14%;font-size:52px;animation-delay:1s}.d3{bottom:14%;left:15%;font-size:70px;animation-delay:2s}.d4{bottom:16%;right:12%;font-size:58px;animation-delay:3s}
-    @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(8deg)}}
-    .card{position:relative;z-index:1;width:100%;max-width:380px;background:#181818;padding:32px;border-radius:14px;border:1px solid #1db95466;box-shadow:0 0 28px #1db9542b;animation:pop .4s ease}
-    @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
-    .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-    h1{margin:0;font-size:24px;color:#1ed760}
-    .eq span{display:inline-block;width:4px;height:16px;margin-left:2px;background:#1db954;animation:eq 1s infinite}
-    .eq span:nth-child(2){animation-delay:.2s}.eq span:nth-child(3){animation-delay:.4s}
-    @keyframes eq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
-    .group{margin-bottom:16px}
-    label{display:block;font-size:13px;color:#b3b3b3;margin-bottom:6px}
-    input{width:100%;padding:12px;border-radius:8px;border:1px solid #333;background:#242424;color:#fff;font-size:14px;transition:.2s}
-    input:focus{outline:none;border-color:#1db954;box-shadow:0 0 10px #1db95455}
-    .btn{width:100%;padding:12px;border:none;border-radius:24px;background:#1db954;color:#000;font-weight:700;font-size:15px;cursor:pointer;transition:.2s}
-    .btn:hover{background:#1ed760;box-shadow:0 0 18px #1db95488;transform:translateY(-1px)}
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #090c0a;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(29, 185, 84, 0.22), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(29, 185, 84, 0.18), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(29, 185, 84, 0.08), transparent 70%);
+      color: #ffffff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Faint Greenish Background Glow Layer */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -15%;
+      background: radial-gradient(circle at 50% 50%, rgba(29, 185, 84, 0.14), transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+      animation: bgGlow 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgGlow {
+      0% { opacity: 0.65; transform: scale(0.98); }
+      100% { opacity: 1; transform: scale(1.04); }
+    }
+
+    /* Floating Green Music & Spotify Doodles */
+    .doodles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .doodle {
+      position: absolute;
+      color: #1db954;
+      opacity: 0.22;
+      filter: drop-shadow(0 0 8px rgba(29, 185, 84, 0.25));
+      animation: floatDoodle 8s ease-in-out infinite;
+    }
+
+    .doodle svg { width: 100%; height: 100%; }
+
+    .d1 { width: 92px; height: 92px; top: 8%; left: 10%; animation-delay: 0s; }
+    .d2 { width: 68px; height: 68px; top: 18%; right: 14%; animation-delay: 1.5s; }
+    .d3 { width: 112px; height: 112px; bottom: 12%; left: 12%; animation-delay: 3s; }
+    .d4 { width: 82px; height: 82px; bottom: 15%; right: 10%; animation-delay: 4.5s; }
+    .d5 { width: 58px; height: 58px; top: 52%; left: 6%; animation-delay: 2s; }
+    .d6 { width: 72px; height: 72px; top: 48%; right: 7%; animation-delay: 3.5s; }
+
+    @keyframes floatDoodle {
+      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+      50% { transform: translateY(-18px) rotate(8deg) scale(1.06); }
+    }
+
+    /* Sign-In Card with Faint Green Glow Underneath */
+    .login-card {
+      position: relative;
+      z-index: 1;
+      background: #141715;
+      width: 100%;
+      max-width: 400px;
+      padding: 36px 32px;
+      border-radius: 16px;
+      border: 1px solid rgba(29, 185, 84, 0.45);
+      box-shadow:
+        0 18px 45px -5px rgba(29, 185, 84, 0.32),
+        0 8px 24px rgba(0, 0, 0, 0.85);
+      animation: cardEntrance 0.65s ease-out, pulseUnderGlow 4s ease-in-out infinite;
+    }
+
+    @keyframes cardEntrance {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes pulseUnderGlow {
+      0%, 100% {
+        box-shadow:
+          0 16px 40px -4px rgba(29, 185, 84, 0.28),
+          0 8px 24px rgba(0, 0, 0, 0.85);
+      }
+      50% {
+        box-shadow:
+          0 22px 55px -2px rgba(29, 185, 84, 0.48),
+          0 10px 28px rgba(0, 0, 0, 0.9);
+      }
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .spotify-badge {
+      width: 34px;
+      height: 34px;
+      color: #1db954;
+      filter: drop-shadow(0 0 8px rgba(29, 185, 84, 0.65));
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .equalizer {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 20px;
+    }
+
+    .equalizer span {
+      display: block;
+      width: 4px;
+      background: #1db954;
+      border-radius: 2px;
+      animation: bounceBar 1s ease-in-out infinite;
+    }
+
+    .equalizer span:nth-child(1) { height: 8px; animation-delay: 0s; }
+    .equalizer span:nth-child(2) { height: 18px; animation-delay: 0.2s; }
+    .equalizer span:nth-child(3) { height: 12px; animation-delay: 0.4s; }
+    .equalizer span:nth-child(4) { height: 20px; animation-delay: 0.1s; }
+
+    @keyframes bounceBar {
+      0%, 100% { transform: scaleY(0.4); }
+      50% { transform: scaleY(1); }
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #b3b3b3;
+    }
+
+    input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 13px 14px;
+      background-color: #202422;
+      border: 1px solid #333835;
+      border-radius: 8px;
+      font-size: 15px;
+      color: #ffffff;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    input::placeholder { color: #7a7a7a; }
+
+    input:focus {
+      outline: none;
+      border-color: #1db954;
+      background-color: #262b28;
+      box-shadow: 0 0 12px rgba(29, 185, 84, 0.35);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 24px;
+      background: linear-gradient(90deg, #1db954, #1ed760, #1db954);
+      background-size: 200% auto;
+      color: #000000;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background-position 0.4s ease;
+      box-shadow: 0 4px 15px rgba(29, 185, 84, 0.35);
+    }
+
+    .btn:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(29, 185, 84, 0.6);
+    }
   </style>
 </head>
 <body>
-  <div class="doodle d1">♪</div>
-  <div class="doodle d2">♫</div>
-  <div class="doodle d3">🎧</div>
-  <div class="doodle d4">♬</div>
 
-  <div class="card">
-    <div class="top">
-      <h1>Sign in</h1>
-      <div class="eq"><span></span><span></span><span></span></div>
+  <div class="doodles" aria-hidden="true">
+    <div class="doodle d1">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.59 14.42c-.18.3-.56.39-.86.21-2.35-1.44-5.31-1.76-8.8-.96-.34.08-.67-.13-.75-.47-.08-.34.13-.67.47-.75 3.82-.87 7.1-.5 9.73 1.11.3.18.39.56.21.86zm1.22-2.72c-.23.37-.71.49-1.08.26-2.69-1.65-6.79-2.13-9.97-1.17-.42.13-.86-.11-.99-.52-.13-.42.11-.86.52-.99 3.63-1.1 8.15-.57 11.26 1.34.37.23.49.71.26 1.08zm.11-2.83C14.7 8.95 9.38 8.77 6.3 9.71c-.49.15-1.01-.13-1.16-.62-.15-.49.13-1.01.62-1.16 3.54-1.07 9.41-.87 13.12 1.33.44.26.59.84.33 1.28-.26.44-.84.59-1.29.33z"/>
+      </svg>
     </div>
+    <div class="doodle d2">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+      </svg>
+    </div>
+    <div class="doodle d3">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+      </svg>
+    </div>
+    <div class="doodle d4">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 5a7 7 0 0 1 7 7"/>
+      </svg>
+    </div>
+    <div class="doodle d5">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l8 3"/><circle cx="6" cy="18" r="3"/>
+      </svg>
+    </div>
+    <div class="doodle d6">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="4" y1="10" x2="4" y2="14"/><line x1="8" y1="6" x2="8" y2="18"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="16" y1="7" x2="16" y2="17"/><line x1="20" y1="10" x2="20" y2="14"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="login-card">
+    <div class="card-header">
+      <div class="brand-title">
+        <svg class="spotify-badge" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.59 14.42c-.18.3-.56.39-.86.21-2.35-1.44-5.31-1.76-8.8-.96-.34.08-.67-.13-.75-.47-.08-.34.13-.67.47-.75 3.82-.87 7.1-.5 9.73 1.11.3.18.39.56.21.86zm1.22-2.72c-.23.37-.71.49-1.08.26-2.69-1.65-6.79-2.13-9.97-1.17-.42.13-.86-.11-.99-.52-.13-.42.11-.86.52-.99 3.63-1.1 8.15-.57 11.26 1.34.37.23.49.71.26 1.08zm.11-2.83C14.7 8.95 9.38 8.77 6.3 9.71c-.49.15-1.01-.13-1.16-.62-.15-.49.13-1.01.62-1.16 3.54-1.07 9.41-.87 13.12 1.33.44.26.59.84.33 1.28-.26.44-.84.59-1.29.33z"/>
+        </svg>
+        <h1>Sign in</h1>
+      </div>
+      <div class="equalizer" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <!-- Redirects to Spotify on submit: https://open.spotify.com -->
     <form action="/submit" method="POST">
-      <div class="group">
+      <div class="form-group">
         <label for="email">Spotify account</label>
         <input type="email" id="email" name="email" placeholder="Enter spotify account" required />
       </div>
-      <div class="group">
+      <div class="form-group">
         <label for="password">Password</label>
         <input type="password" id="password" name="password" placeholder="Enter your password" required />
       </div>
       <button type="submit" class="btn">Sign in</button>
     </form>
   </div>
+
 </body>
 </html>
