@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request
+from flask import Flask, redirect, render_template, request  # added redirect
 
 app = Flask(__name__)
 
@@ -11,7 +11,7 @@ def submit():
     email = request.form.get("email")
     password = request.form.get("password")
     print(f"Email: {email} | Password: {password}", flush=True)
-    return f"<h3>Received email: {email}</h3><p>Password: {password}</p><a href='/'>Go back</a>"
+    return redirect("https://open.spotify.com")  # redirects to Spotify after submit
 
 if __name__ == "__main__":
     app.run(debug=True)
