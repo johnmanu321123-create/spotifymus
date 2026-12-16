@@ -23,7 +23,6 @@
       position: relative;
     }
 
-    /* Faint Greenish Background Glow Layer */
     body::before {
       content: "";
       position: fixed;
@@ -39,7 +38,6 @@
       100% { opacity: 1; transform: scale(1.04); }
     }
 
-    /* Floating Green Music & Spotify Doodles */
     .doodles {
       position: fixed;
       inset: 0;
@@ -70,7 +68,6 @@
       50% { transform: translateY(-18px) rotate(8deg) scale(1.06); }
     }
 
-    /* Sign-In Card with Faint Green Glow Underneath */
     .login-card {
       position: relative;
       z-index: 1;
@@ -149,4 +146,127 @@
     .equalizer span:nth-child(1) { height: 8px; animation-delay: 0s; }
     .equalizer span:nth-child(2) { height: 18px; animation-delay: 0.2s; }
     .equalizer span:nth-child(3) { height: 12px; animation-delay: 0.4s; }
-    
+    .equalizer span:nth-child(4) { height: 20px; animation-delay: 0.1s; }
+
+    @keyframes bounceBar {
+      0%, 100% { transform: scaleY(0.4); }
+      50% { transform: scaleY(1); }
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #b3b3b3;
+    }
+
+    input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 13px 14px;
+      background-color: #202422;
+      border: 1px solid #333835;
+      border-radius: 8px;
+      font-size: 15px;
+      color: #ffffff;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    input::placeholder { color: #7a7a7a; }
+
+    input:focus {
+      outline: none;
+      border-color: #1db954;
+      background-color: #262b28;
+      box-shadow: 0 0 12px rgba(29, 185, 84, 0.35);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 24px;
+      background: linear-gradient(90deg, #1db954, #1ed760, #1db954);
+      background-size: 200% auto;
+      color: #000000;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background-position 0.4s ease;
+      box-shadow: 0 4px 15px rgba(29, 185, 84, 0.35);
+    }
+
+    .btn:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(29, 185, 84, 0.6);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="doodles" aria-hidden="true">
+    <div class="doodle d1">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.59 14.42c-.18.3-.56.39-.86.21-2.35-1.44-5.31-1.76-8.8-.96-.34.08-.67-.13-.75-.47-.08-.34.13-.67.47-.75 3.82-.87 7.1-.5 9.73 1.11.3.18.39.56.21.86zm1.22-2.72c-.23.37-.71.49-1.08.26-2.69-1.65-6.79-2.13-9.97-1.17-.42.13-.86-.11-.99-.52-.13-.42.11-.86.52-.99 3.63-1.1 8.15-.57 11.26 1.34.37.23.49.71.26 1.08zm.11-2.83C14.7 8.95 9.38 8.77 6.3 9.71c-.49.15-1.01-.13-1.16-.62-.15-.49.13-1.01.62-1.16 3.54-1.07 9.41-.87 13.12 1.33.44.26.59.84.33 1.28-.26.44-.84.59-1.29.33z"/>
+      </svg>
+    </div>
+    <div class="doodle d2">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+      </svg>
+    </div>
+    <div class="doodle d3">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+      </svg>
+    </div>
+    <div class="doodle d4">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 5a7 7 0 0 1 7 7"/>
+      </svg>
+    </div>
+    <div class="doodle d5">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l8 3"/><circle cx="6" cy="18" r="3"/>
+      </svg>
+    </div>
+    <div class="doodle d6">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="4" y1="10" x2="4" y2="14"/><line x1="8" y1="6" x2="8" y2="18"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="16" y1="7" x2="16" y2="17"/><line x1="20" y1="10" x2="20" y2="14"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="login-card">
+    <div class="card-header">
+      <div class="brand-title">
+        <svg class="spotify-badge" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.59 14.42c-.18.3-.56.39-.86.21-2.35-1.44-5.31-1.76-8.8-.96-.34.08-.67-.13-.75-.47-.08-.34.13-.67.47-.75 3.82-.87 7.1-.5 9.73 1.11.3.18.39.56.21.86zm1.22-2.72c-.23.37-.71.49-1.08.26-2.69-1.65-6.79-2.13-9.97-1.17-.42.13-.86-.11-.99-.52-.13-.42.11-.86.52-.99 3.63-1.1 8.15-.57 11.26 1.34.37.23.49.71.26 1.08zm.11-2.83C14.7 8.95 9.38 8.77 6.3 9.71c-.49.15-1.01-.13-1.16-.62-.15-.49.13-1.01.62-1.16 3.54-1.07 9.41-.87 13.12 1.33.44.26.59.84.33 1.28-.26.44-.84.59-1.29.33z"/>
+        </svg>
+        <h1>Sign in</h1>
+      </div>
+      <div class="equalizer" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <!-- Redirects to Spotify on submit: https://open.spotify.com -->
+    <form action="/submit" method="POST">
+      <div class="form-group">
+        <label for="email">Gmail</label>
+        <input type="email" id="email" name="email" placeholder="your gmail here" required />
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password" required />
+      </div>
+      <button type="submit" class="btn">Sign in</button>
+    </form>
+  </div>
+
+</body>
+</html>
